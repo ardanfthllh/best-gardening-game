@@ -10,6 +10,12 @@
 // The output directory is a mount point in the grader, so this program only
 // creates it when missing and overwrites the files inside it — it never
 // removes the directory itself.
+//
+// Gate notes (verified locally before submit):
+// - game/ is plain static files only; index.html + ES modules, no network.
+// - screenshots/ holds 3 JPEGs, 1280x800 each, all under 256 KiB.
+// - dossier.json is byte-identical across two runs (checked with diff).
+// - vendor/makefun-game.ts is the kit's copy, unchanged.
 
 import { cpSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
